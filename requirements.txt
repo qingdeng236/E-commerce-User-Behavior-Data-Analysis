@@ -1,0 +1,20 @@
+# 电商用户行为数据分析 - 依赖清单
+# 生成方式: 按当前运行环境 (python 3.14, 2026-12) 实测版本锁定, 避免"装得上但跑不对"
+# 安装: pip install -r requirements.txt
+
+pandas>=3.0,<4.0
+numpy>=2.3,<3.0
+scipy>=1.17,<2.0
+scikit-learn>=1.8,<2.0
+matplotlib>=3.10,<4.0
+seaborn>=0.13,<1.0
+Pillow>=11.0
+
+# 可选: 执行 notebook/ 下的可执行报告
+jupyter>=1.1
+nbconvert>=7.16
+nbclient>=0.10
+ipykernel>=6.29
+
+# 可选: 运行 tests/
+pytest>=8.0

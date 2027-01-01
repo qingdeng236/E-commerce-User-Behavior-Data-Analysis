@@ -1,0 +1,367 @@
+{
+  "meta": {
+    "generated_at": "2027-01-02 19:43:42",
+    "python": "3.14.0",
+    "pandas": "3.0.3",
+    "numpy": "2.3.4",
+    "scipy": "1.17.1",
+    "sklearn": "1.8.0",
+    "source": "raw data + outputs/tables/*.csv + run_stats.json"
+  },
+  "profile": {
+    "n_users": 1000,
+    "n_columns_raw": 15,
+    "n_unique_id": 1000,
+    "n_non_id_attrs": 13,
+    "n_behavior_fields": 7,
+    "n_profile_fields": 5,
+    "missing_total": 0,
+    "dup_rows": 0,
+    "iqr_outlier_total": 0,
+    "max_abs_skew": 0.0985,
+    "cardinality": {
+      "Unnamed: 0": 1000,
+      "年龄": 47,
+      "收入水平": 996,
+      "上次登录天数": 29,
+      "购买频率": 10,
+      "平均订单价值": 189,
+      "总消费金额": 908,
+      "网站停留时间_分钟": 491,
+      "浏览页面数": 49
+    },
+    "spend_mean": 2552.96,
+    "spend_median": 2542.0,
+    "spend_max": 4999.0,
+    "recency_range": [
+      1,
+      29
+    ],
+    "freq_range": [
+      0,
+      9
+    ]
+  },
+  "hypothesis": {
+    "rows": [
+      {
+        "hypothesis": "H1: 性别→消费",
+        "method": "t检验(equal_var=True)",
+        "stat": "t=-1.431",
+        "p": 0.1528,
+        "effect": "d=-0.091",
+        "conclusion": "不显著"
+      },
+      {
+        "hypothesis": "H2: 地区→消费",
+        "method": "单因素ANOVA",
+        "stat": "F=0.988",
+        "p": 0.3725,
+        "effect": "η²=0.0020",
+        "conclusion": "不显著"
+      },
+      {
+        "hypothesis": "H3: 订阅→消费",
+        "method": "Mann-Whitney U",
+        "stat": "U=123986",
+        "p": 0.8284,
+        "effect": "r_rb=0.0079",
+        "conclusion": "不显著"
+      },
+      {
+        "hypothesis": "H4: 兴趣→购买频率",
+        "method": "单因素ANOVA",
+        "stat": "F=1.786",
+        "p": 0.1293,
+        "effect": "η²=0.0071",
+        "conclusion": "不显著"
+      },
+      {
+        "hypothesis": "H5: 收入→消费(线性)",
+        "method": "Pearson r",
+        "stat": "r=-0.085",
+        "p": 0.0075,
+        "effect": "r²=0.0071",
+        "conclusion": "显著"
+      },
+      {
+        "hypothesis": "H5: 收入→消费(单调)",
+        "method": "Spearman ρ",
+        "stat": "ρ=-0.086",
+        "p": 0.0065,
+        "effect": "-",
+        "conclusion": "显著"
+      }
+    ],
+    "n_tests": 6,
+    "n_hypotheses": 5,
+    "n_significant": 1,
+    "n_not_significant": 4,
+    "min_p": 0.0075,
+    "h5_p": 0.0075,
+    "bonferroni_threshold": 0.01
+  },
+  "chi2": {
+    "n_pairs": 5,
+    "rows": [
+      {
+        "a": "性别",
+        "b": "偏好产品类别",
+        "chi2": 0.5872,
+        "p": 0.9645,
+        "cramers_v": 0.0242,
+        "min_expected": 88.16,
+        "conclusion": "未发现显著关联"
+      },
+      {
+        "a": "性别",
+        "b": "是否订阅营销通知",
+        "chi2": 0.0005,
+        "p": 0.9816,
+        "cramers_v": 0.0007,
+        "min_expected": 233.68,
+        "conclusion": "未发现显著关联"
+      },
+      {
+        "a": "所在地区",
+        "b": "是否订阅营销通知",
+        "chi2": 1.0034,
+        "p": 0.6055,
+        "cramers_v": 0.0317,
+        "min_expected": 151.35,
+        "conclusion": "未发现显著关联"
+      },
+      {
+        "a": "所在地区",
+        "b": "偏好产品类别",
+        "chi2": 7.1911,
+        "p": 0.5162,
+        "cramers_v": 0.06,
+        "min_expected": 57.1,
+        "conclusion": "未发现显著关联"
+      },
+      {
+        "a": "性别",
+        "b": "兴趣偏好",
+        "chi2": 3.3407,
+        "p": 0.5025,
+        "cramers_v": 0.0578,
+        "min_expected": 88.16,
+        "conclusion": "未发现显著关联"
+      }
+    ],
+    "max_cramers_v": 0.06,
+    "min_p": 0.5025,
+    "all_not_significant": true
+  },
+  "rfm": {
+    "bins": {
+      "R": {
+        "1": 200,
+        "2": 200,
+        "3": 200,
+        "4": 200,
+        "5": 200
+      },
+      "F": {
+        "1": 200,
+        "2": 200,
+        "3": 200,
+        "4": 200,
+        "5": 200
+      },
+      "M": {
+        "1": 200,
+        "2": 200,
+        "3": 200,
+        "4": 200,
+        "5": 200
+      }
+    },
+    "bins_equal": {
+      "R": true,
+      "F": true,
+      "M": true
+    },
+    "segment_counts": {
+      "一般保持用户": 445,
+      "重要发展用户": 329,
+      "低价值用户": 117,
+      "高价值用户": 81,
+      "流失用户": 28
+    },
+    "segment_share": {
+      "一般保持用户": 44.5,
+      "重要发展用户": 32.9,
+      "低价值用户": 11.7,
+      "高价值用户": 8.1,
+      "流失用户": 2.8
+    },
+    "mean_score": 9.0,
+    "score_range": [
+      3,
+      15
+    ],
+    "score_dist": {
+      "3": 7,
+      "4": 21,
+      "5": 48,
+      "6": 69,
+      "7": 133,
+      "8": 147,
+      "9": 165,
+      "10": 140,
+      "11": 110,
+      "12": 79,
+      "13": 51,
+      "14": 22,
+      "15": 8
+    }
+  },
+  "value": {
+    "clv_mean": 1614.43,
+    "clv_median": 772.28,
+    "clv_std": 3087.15,
+    "clv_max": 37176.92,
+    "clv_p95": 6407.09,
+    "clv_skew": 6.07,
+    "clv_zero_users": 85,
+    "clv_corr_spend": 0.0341,
+    "clv_corr_recency": -0.4475,
+    "lifespan_max": 23.08,
+    "inactivity_max": 0.9667,
+    "top_n": 60,
+    "top_clv_mean": 10993.63,
+    "top_clv_share": 40.9,
+    "rfm_high_n": 81,
+    "rfm_high_spend": 3985.19,
+    "rfm_lost_n": 28,
+    "rfm_lost_spend": 886.5,
+    "rfm_high_clv": 5041.42,
+    "rfm_lost_clv": 142.69,
+    "ratio_spend_high_vs_lost": 4.5,
+    "ratio_clv_high_vs_lost": 35.33,
+    "tier_table": {
+      "中低CLV": {
+        "mean": 502.1,
+        "n": 250
+      },
+      "中高CLV": {
+        "mean": 1140.9,
+        "n": 250
+      },
+      "低CLV": {
+        "mean": 104.3,
+        "n": 250
+      },
+      "高CLV": {
+        "mean": 4710.3,
+        "n": 250
+      }
+    }
+  },
+  "clustering": {
+    "n_features": 8,
+    "n_behavior_features": 6,
+    "best_k": 8,
+    "silhouette_by_k": {
+      "2": 0.0975,
+      "3": 0.0892,
+      "4": 0.0925,
+      "5": 0.0962,
+      "6": 0.0955,
+      "7": 0.0992,
+      "8": 0.1055,
+      "9": 0.1048,
+      "10": 0.1032
+    },
+    "kmeans_silhouette": 0.1055,
+    "agglomerative_silhouette": 0.046,
+    "k4_silhouette": 0.0925,
+    "seed_ari": [
+      0.365,
+      0.5,
+      0.46,
+      0.386,
+      0.432,
+      0.515,
+      0.607,
+      0.433,
+      0.535,
+      0.399
+    ],
+    "seed_ari_min": 0.365,
+    "cluster_sizes": {
+      "0": 133,
+      "1": 133,
+      "2": 128,
+      "3": 131,
+      "4": 116,
+      "5": 117,
+      "6": 139,
+      "7": 103
+    },
+    "ops_segment_counts": {
+      "高频浏览用户": 380,
+      "高消费低频用户": 272,
+      "低价值沉睡用户": 231,
+      "高价值活跃用户": 117
+    },
+    "n_ops_segments": 4
+  },
+  "churn": {
+    "label_rule": "上次登录天数 >= 21",
+    "churn_n": 330,
+    "churn_rate": 33.0,
+    "n_features": 14,
+    "lr_cv_auc": 0.5317,
+    "lr_cv_std": 0.0176,
+    "rf_cv_auc": 0.5569,
+    "rf_cv_std": 0.0194,
+    "lr_test_auc": 0.487,
+    "rf_test_auc": 0.5147,
+    "best_model": "Random Forest",
+    "oof_zero_share": 0.0,
+    "oof_n": 1000,
+    "feature_importance": {
+      "收入水平": 0.1487,
+      "总消费金额": 0.1215,
+      "活跃度指数": 0.1169,
+      "购买力指数": 0.114,
+      "网站停留时间_分钟": 0.1086,
+      "平均订单价值": 0.079,
+      "浏览页面数": 0.0708,
+      "年龄": 0.068,
+      "购买频率": 0.0586,
+      "兴趣偏好_enc": 0.0462
+    },
+    "near_random": true
+  },
+  "ab": {
+    "alpha": 0.05,
+    "power": 0.8,
+    "scenarios": {
+      "基线 50% → 60% (+10pp)": 388,
+      "基线 10% → 11% (+10% 相对)": 14751,
+      "基线 10% → 12% (+2pp)": 3841,
+      "基线 5% → 5.5% (+10% 相对)": 31234
+    }
+  },
+  "deliverables": {
+    "n_charts": 18,
+    "has_combined_chart": true,
+    "tables": {
+      "analysis": "analysis_result.csv",
+      "rfm": "rfm_analysis.csv",
+      "cluster": "cluster_results.csv",
+      "clv": "clv_analysis.csv",
+      "hypothesis": "hypothesis_test_results.csv",
+      "chi2": "chi2_results.csv",
+      "churn": "churn_prediction.csv",
+      "advanced": "advanced_analysis_result.csv"
+    },
+    "raw_file": "data/user_personalized_features.csv",
+    "data_source_name": "Kaggle - ecommerce-product-recommendation-collaborative",
+    "data_source_url": "https://www.kaggle.com/datasets/kartikeybartwal/ecommerce-product-recommendation-collaborative"
+  }
+}
